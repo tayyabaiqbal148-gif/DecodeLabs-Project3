@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StudyHub - Online Learning Platform</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+
+    <!-- Header & Navigation -->
+    <header>
+      <nav>
+        <h2>StudyHub</h2>
+        <div class="menu-toggle">☰</div>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#courses">Courses</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#testimonials">Testimonials</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+
+      <!-- Hero Section -->
+      <section class="hero" id="home">
+        <div class="hero-content">
+          <h1>Learn New Skills Online</h1>
+          <p>Join thousands of students and learn from industry experts.</p>
+          <button onclick="document.getElementById('courses').scrollIntoView({behavior:'smooth'})">
+            Start Learning
+          </button>
+        </div>
+        <div class="hero-image">
+          <img
+            src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f"
+            alt="Student Learning"
+          />
+        </div>
+      </section>
+
+      <!-- API Status Banner -->
+      <div class="api-banner" id="apiBanner">
+        <span id="apiStatusDot" class="status-dot"></span>
+        <span id="apiStatusText">Checking server...</span>
+      </div>
+
+      <!-- Courses Section -->
+      <section class="courses" id="courses">
+        <h2 class="section-title">Popular Courses</h2>
+        <div class="course-container" id="courseContainer">
+          <!-- Loaded dynamically via GET /api/courses -->
+          <div class="loading-spinner">Loading courses...</div>
+        </div>
+      </section>
+
+      <!-- Enroll Modal -->
+      <div class="modal-overlay" id="enrollModal">
+        <div class="modal">
+          <button class="modal-close" id="modalClose">✕</button>
+          <h2>Enroll Now</h2>
+          <p id="modalCourseName" class="modal-course-name"></p>
+
+          <form id="enrollForm">
+            <input type="hidden" id="enrollCourseId" />
+            <input type="text"   id="enrollName"     placeholder="Your Full Name" required />
+            <input type="email"  id="enrollEmail"    placeholder="Your Email"     required />
+            <button type="submit" id="enrollBtn">Enroll</button>
+            <p id="enrollMessage"></p>
+          </form>
+        </div>
+      </div>
+
+      <!-- Features Section -->
+      <section class="features" id="features">
+        <h2 class="section-title">Why Choose Us</h2>
+        <div class="feature-container">
+          <div class="feature-card"><h3>Expert Mentors</h3><p>Learn from experienced professionals.</p></div>
+          <div class="feature-card"><h3>Flexible Learning</h3><p>Study anytime, anywhere at your own pace.</p></div>
+          <div class="feature-card"><h3>Certificates</h3><p>Earn certificates after completing courses.</p></div>
+          <div class="feature-card"><h3>Community Support</h3><p>Connect with learners and mentors worldwide.</p></div>
+        </div>
+      </section>
+
+      <!-- Testimonials -->
+      <section class="testimonials" id="testimonials">
+        <h2 class="section-title">What Our Students Say</h2>
+        <div class="testimonial-container">
+          <div class="testimonial-card">
+            <p>"StudyHub helped me learn web development and land my first internship."</p>
+            <h4>Ali Khan</h4><span>Web Development Student</span>
+          </div>
+          <div class="testimonial-card">
+            <p>"The AI courses are well-structured and easy to follow."</p>
+            <h4>Sarah Ahmed</h4><span>AI Student</span>
+          </div>
+          <div class="testimonial-card">
+            <p>"The mentors are very supportive and the projects improved my practical skills."</p>
+            <h4>Usman Tariq</h4><span>Python Student</span>
+          </div>
+          <div class="testimonial-card">
+            <p>"StudyHub's Data Science program gave me hands-on experience with real datasets."</p>
+            <h4>Ayesha Malik</h4><span>Data Science Student</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="faq">
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <div class="faq-container">
+          <div class="faq-item">
+            <h3>How do I enroll in a course?</h3>
+            <p>Simply click the "Enroll Now" button on any course card, fill in your name and email, and you're in!</p>
+          </div>
+          <div class="faq-item">
+            <h3>Will I receive a certificate?</h3>
+            <p>Yes, certificates are awarded after successfully completing a course.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Can I learn on mobile devices?</h3>
+            <p>Yes, StudyHub is fully responsive and works on smartphones, tablets, and desktops.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Are the courses self-paced?</h3>
+            <p>Absolutely. You can learn whenever and wherever it suits you.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section class="contact" id="contact">
+        <h2 class="section-title">Contact Us</h2>
+        <div class="contact-container">
+          <form class="contact-form" id="contactForm">
+            <input type="text"  id="name"    placeholder="Your Name"    required />
+            <input type="email" id="email"   placeholder="Your Email"   required />
+            <input type="text"  id="subject" placeholder="Subject"      required />
+            <textarea id="message" rows="6"  placeholder="Your Message" required></textarea>
+            <button type="submit" id="contactSubmitBtn">Send Message</button>
+            <p id="success-message"></p>
+          </form>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <div class="footer-content">
+          <div class="footer-brand">
+            <h2>StudyHub</h2>
+            <p>Learn. Grow. Succeed.</p>
+          </div>
+          <div class="footer-links">
+            <h3>Quick Links</h3>
+            <a href="#home">Home</a>
+            <a href="#courses">Courses</a>
+            <a href="#features">Features</a>
+            <a href="#contact">Contact</a>
+            <a href="admin.html">Admin</a>
+          </div>
+        </div>
+        <hr />
+        <p class="copyright">© 2026 StudyHub. All Rights Reserved.</p>
+      </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "name": "studyhub",
+  "version": "2.0.0",
+  "description": "StudyHub — Online Learning Platform API with MongoDB Atlas database integration",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "keywords": [
+    "studyhub",
+    "mongodb",
+    "mongoose",
+    "express",
+    "rest-api"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^16.4.5",
+    "express": "^5.2.1",
+    "mongoose": "^8.9.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.7"
+  }
+}

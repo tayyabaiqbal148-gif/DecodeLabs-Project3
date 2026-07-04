@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StudyHub Admin — Contact Messages</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="admin.css" />
+  </head>
+  <body>
+    <!-- Header (kept visually consistent with the main site) -->
+    <header>
+      <nav>
+        <h2>StudyHub <span class="admin-badge">Admin</span></h2>
+        <ul>
+          <li><a href="index.html">← Back to Site</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="admin-main">
+      <div class="admin-toolbar">
+        <h1>Contact Messages</h1>
+        <div class="admin-toolbar-actions">
+          <span id="totalCount" class="total-badge">0 messages</span>
+          <button id="refreshBtn" class="admin-btn secondary">⟳ Refresh</button>
+        </div>
+      </div>
+
+      <!-- Notification banner -->
+      <div id="notification" class="notification hidden"></div>
+
+      <!-- Loading indicator -->
+      <div id="loadingIndicator" class="loading-row">Loading contacts...</div>
+
+      <!-- Contacts table -->
+      <div class="table-wrapper">
+        <table id="contactsTable" class="admin-table hidden">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Subject</th>
+              <th>Message</th>
+              <th>Received</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="contactsTableBody">
+            <!-- Rows injected by admin.js -->
+          </tbody>
+        </table>
+      </div>
+
+      <p id="emptyState" class="empty-state hidden">No contact messages yet.</p>
+    </main>
+
+    <!-- Edit Modal -->
+    <div class="modal-overlay" id="editModal">
+      <div class="modal">
+        <button class="modal-close" id="editModalClose">✕</button>
+        <h2>Edit Contact</h2>
+
+        <form id="editForm">
+          <input type="hidden" id="editId" />
+          <label for="editName">Name</label>
+          <input type="text" id="editName" required />
+
+          <label for="editEmail">Email</label>
+          <input type="email" id="editEmail" required />
+
+          <label for="editSubject">Subject</label>
+          <input type="text" id="editSubject" required />
+
+          <label for="editMessage">Message</label>
+          <textarea id="editMessage" rows="5" required></textarea>
+
+          <button type="submit" id="editSaveBtn" class="admin-btn primary">Save Changes</button>
+          <p id="editFormError" class="form-error"></p>
+        </form>
+      </div>
+    </div>
+
+    <script src="admin.js"></script>
+  </body>
+</html>

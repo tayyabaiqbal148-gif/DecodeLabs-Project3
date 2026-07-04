@@ -1,0 +1,185 @@
+/* admin.css — styles scoped to the Admin page only.
+   The original style.css is never modified, so the public site is untouched. */
+
+.admin-badge {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 14px;
+  margin-left: 8px;
+}
+
+.admin-main {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 0 30px;
+}
+
+.admin-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.admin-toolbar h1 {
+  font-size: 32px;
+  color: #111827;
+}
+
+.admin-toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.total-badge {
+  background: #eef2ff;
+  color: #2563eb;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 20px;
+  font-size: 14px;
+}
+
+.admin-btn {
+  border: none;
+  border-radius: 10px;
+  padding: 10px 18px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.admin-btn.primary {
+  background: #2563eb;
+  color: white;
+}
+.admin-btn.primary:hover { background: #1d4ed8; }
+
+.admin-btn.secondary {
+  background: #e5e7eb;
+  color: #111827;
+}
+.admin-btn.secondary:hover { background: #d1d5db; }
+
+.admin-btn.danger {
+  background: #dc2626;
+  color: white;
+}
+.admin-btn.danger:hover { background: #b91c1c; }
+
+.admin-btn.small {
+  padding: 6px 12px;
+  font-size: 13px;
+  border-radius: 8px;
+}
+
+/* ── Notification banner ────────────────────────────────────────────────── */
+.notification {
+  padding: 14px 18px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+.notification.success { background: #dcfce7; color: #15803d; }
+.notification.error   { background: #fee2e2; color: #b91c1c; }
+.hidden { display: none !important; }
+
+/* ── Loading state ──────────────────────────────────────────────────────── */
+.loading-row {
+  text-align: center;
+  padding: 40px;
+  color: #6b7280;
+  font-size: 16px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 40px;
+  color: #6b7280;
+  font-size: 16px;
+}
+
+/* ── Table ──────────────────────────────────────────────────────────────── */
+.table-wrapper {
+  overflow-x: auto;
+  background: white;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 700px;
+}
+
+.admin-table th,
+.admin-table td {
+  text-align: left;
+  padding: 14px 16px;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 14px;
+  vertical-align: top;
+}
+
+.admin-table th {
+  background: #f8fafc;
+  color: #374151;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+}
+
+.admin-table td.message-cell {
+  max-width: 280px;
+  white-space: normal;
+  word-break: break-word;
+  color: #4b5563;
+}
+
+.admin-table tr:hover { background: #fafafa; }
+
+.actions-cell {
+  display: flex;
+  gap: 8px;
+}
+
+/* ── Edit modal (reuses .modal-overlay / .modal from style.css, extends it) ── */
+#editForm {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+#editForm label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #374151;
+  margin-top: 6px;
+}
+#editForm input,
+#editForm textarea {
+  padding: 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  font-size: 15px;
+  outline: none;
+}
+#editForm textarea { resize: vertical; }
+#editForm button { margin-top: 10px; }
+
+.form-error {
+  color: #b91c1c;
+  font-weight: 600;
+  margin-top: 8px;
+  min-height: 18px;
+}
+
+@media (max-width: 640px) {
+  .admin-toolbar { flex-direction: column; align-items: flex-start; }
+}
